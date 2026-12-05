@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import { CRAFT_ITEMS } from "../data/studio";
+---
+
+<section class="section section-light" id="craft">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="craftEyebrow">The Monarca Standard</span>
+      <h2 class="section-title" data-i18n="craftTitle">Unhurried Precision in Every Pass</h2>
+      <p class="section-intro" data-i18n="craftIntro">
+        Our clients come back because we take our time—45 to 60 minutes when a cut calls for it—working under shadow-free studio lighting until every fade transition, neckline, and beard edge sits crisp.
+      </p>
+    </div>
+
+    <div class="craft-grid">
+      {
+        CRAFT_ITEMS.map((item) => (
+          <article class="craft-card reveal">
+            <figure class="craft-media">
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={[400, 640]}
+                sizes="(max-width: 720px) 100vw, (max-width: 1080px) 50vw, 25vw"
+                format="webp"
+                quality={82}
+                loading="lazy"
+              />
+              <span class="craft-index">{item.index}</span>
+            </figure>
+            <div class="craft-body">
+              <h3 data-i18n={item.titleKey}>{item.title}</h3>
+              <p data-i18n={item.textKey}>{item.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

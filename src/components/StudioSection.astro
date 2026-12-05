@@ -1,0 +1,107 @@
+---
+import { Image } from "astro:assets";
+import { STUDIO_IMAGES } from "../data/studio";
+---
+
+<section class="section section-light" id="studio">
+  <div class="container">
+    <div class="studio-layout">
+      <div class="studio-visuals reveal">
+        <figure class="studio-photo-main">
+          <Image
+            src={STUDIO_IMAGES.interiorMain}
+            alt="Inside Studio Monarca Barbershop showing black walls, hexagonal LED ceiling lights, backlit mirrors, and barber stations"
+            widths={[640, 1024]}
+            sizes="(max-width: 1080px) 100vw, 52vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+          <figcaption data-i18n="capInterior">5132 Williamson Rd — Hexagonal LED lighting &amp; custom barber stations</figcaption>
+        </figure>
+        <div class="studio-photo-pair">
+          <figure class="studio-photo-sub">
+            <Image
+              src={STUDIO_IMAGES.doorSign}
+              alt="Studio Monarca glass entrance door with metallic gold Bienvenidos a Studio Monarca Barbershop lettering"
+              widths={[400, 640]}
+              sizes="(max-width: 1080px) 50vw, 25vw"
+              format="webp"
+              quality={82}
+              loading="lazy"
+            />
+          </figure>
+          <figure class="studio-photo-sub">
+            <Image
+              src={STUDIO_IMAGES.exteriorMarquee}
+              alt="Studio Monarca Barbershop exterior marquee sign along Williamson Road showing hours and phone number"
+              widths={[400, 640]}
+              sizes="(max-width: 1080px) 50vw, 25vw"
+              format="webp"
+              quality={82}
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+
+      <div class="studio-copy reveal">
+        <span class="eyebrow" data-i18n="studioEyebrow">Inside Studio Monarca</span>
+        <h2 class="section-title" data-i18n="studioTitle">Modern Shop Energy. Old-School Respect.</h2>
+        <p class="studio-lead" data-i18n="studioLead">
+          Step through the gold-lettered doors on Williamson Road and you'll immediately feel the difference: spotless floors, overhead honeycomb LED lighting designed for zero-shadow fades, backlit mirrors, and five dedicated barbers who treat every head like their signature piece.
+        </p>
+
+        <div class="barbers-block">
+          <h3 class="barbers-heading" data-i18n="barbersHeading">Barbers Mentioned by Roanoke Clients</h3>
+          <div class="barber-cards">
+            <div class="barber-chip">
+              <span class="barber-monogram" aria-hidden="true">R</span>
+              <div>
+                <strong>Ricky</strong>
+                <span data-i18n="rickyRole">Owner &amp; Master Barber · Known for patient 45–60 min detail cuts &amp; shaves</span>
+              </div>
+            </div>
+            <div class="barber-chip">
+              <span class="barber-monogram" aria-hidden="true">C</span>
+              <div>
+                <strong>Carlos</strong>
+                <span data-i18n="carlosRole">Senior Barber · Praised for fades, beards &amp; precision line-ups</span>
+              </div>
+            </div>
+            <div class="barber-chip">
+              <span class="barber-monogram" aria-hidden="true">5</span>
+              <div>
+                <strong data-i18n="teamTitle">Full 5-Barber Crew</strong>
+                <span data-i18n="teamRole">Consistent quality across every chair — English &amp; Español spoken</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="amenities-grid">
+          <div class="amenity-item">
+            <span class="amenity-icon" aria-hidden="true">⬡</span>
+            <span data-i18n="am1">Good for Kids</span>
+          </div>
+          <div class="amenity-item">
+            <span class="amenity-icon" aria-hidden="true">⬡</span>
+            <span data-i18n="am2">Wheelchair Accessible Entrance</span>
+          </div>
+          <div class="amenity-item">
+            <span class="amenity-icon" aria-hidden="true">⬡</span>
+            <span data-i18n="am3">Accessible On-Site Parking</span>
+          </div>
+          <div class="amenity-item">
+            <span class="amenity-icon" aria-hidden="true">⬡</span>
+            <span data-i18n="am4">Restroom &amp; Waiting Lounge</span>
+          </div>
+        </div>
+
+        <div class="studio-actions">
+          <button type="button" class="btn btn-dark js-open-booking" data-i18n="bookWithTeam">Request Ricky, Carlos, or Next Chair</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

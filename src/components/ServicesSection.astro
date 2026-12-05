@@ -1,0 +1,62 @@
+---
+import { SERVICES, STUDIO } from "../data/studio";
+---
+
+<section class="section section-dark" id="services">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow eyebrow-gold" data-i18n="servicesEyebrow">Menu of Services</span>
+        <h2 class="section-title section-title-light" data-i18n="servicesTitle">Cuts, Fades &amp; Razor Craft</h2>
+      </div>
+      <p class="section-intro section-intro-light" data-i18n="servicesIntro">
+        Walk in any day of the week or reserve your preferred chair. Typical client ranges reflect real visits; your barber confirms exact pricing at consultation.
+      </p>
+    </div>
+
+    <div class="service-tabs reveal" role="tablist" aria-label="Service Categories">
+      <button type="button" class="service-tab is-active" role="tab" aria-selected="true" data-service-filter="all" data-i18n="tabAll">All Services</button>
+      <button type="button" class="service-tab" role="tab" aria-selected="false" data-service-filter="cuts" data-i18n="tabCuts">Fades &amp; Cuts</button>
+      <button type="button" class="service-tab" role="tab" aria-selected="false" data-service-filter="beard" data-i18n="tabBeard">Beard &amp; Razor</button>
+      <button type="button" class="service-tab" role="tab" aria-selected="false" data-service-filter="specialty" data-i18n="tabSpecialty">Kids &amp; Designs</button>
+    </div>
+
+    <div class="services-grid" id="services-grid">
+      {
+        SERVICES.map((srv) => (
+          <article class="service-card reveal" data-category={srv.categories}>
+            <div class="service-card-top">
+              <div>
+                <span class:list={["service-tag", srv.tagHighlight && "service-tag-gold"]} data-i18n={srv.tagKey}>
+                  {srv.tagLabel}
+                </span>
+                <h3 data-i18n={srv.nameKey}>{srv.name}</h3>
+              </div>
+              <span class="service-price">{srv.price}</span>
+            </div>
+            <p class="service-desc" data-i18n={srv.descKey}>{srv.desc}</p>
+            <div class="service-card-foot">
+              <span class="service-time">{srv.duration}</span>
+              <button
+                type="button"
+                class="service-book-link js-open-booking"
+                data-service={srv.optionValue}
+                data-i18n="requestChair"
+              >
+                Request Chair &rarr;
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="services-banner reveal">
+      <div class="services-banner-copy">
+        <strong data-i18n="walkinBannerTitle">Walk-ins welcome 7 days a week — starting at 8:00 AM Mon–Sat.</strong>
+        <span data-i18n="walkinBannerSub">Need a cut before work, late on Friday (open until 8 PM), or on Sunday? Call ahead or drop by {STUDIO.street}.</span>
+      </div>
+      <a href={STUDIO.phoneHref} class="btn btn-gold" data-i18n="callShop">Call {STUDIO.phoneDisplay}</a>
+    </div>
+  </div>
+</section>

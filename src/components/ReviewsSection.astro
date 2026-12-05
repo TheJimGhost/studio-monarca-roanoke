@@ -1,0 +1,45 @@
+---
+import { REVIEWS, STUDIO } from "../data/studio";
+---
+
+<section class="section section-light" id="reviews">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <div>
+        <span class="eyebrow" data-i18n="reviewsEyebrow">Verified Google Reviews</span>
+        <h2 class="section-title" data-i18n="reviewsTitle">16 Reviews. Every Single One 5 Stars.</h2>
+      </div>
+      <div class="reviews-score-badge">
+        <span class="score-big">{STUDIO.rating}</span>
+        <div class="score-meta">
+          <span class="score-stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <span data-i18n="scoreMeta">{STUDIO.reviewCount} of {STUDIO.reviewCount} five-star Google reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {
+        REVIEWS.map((review) => (
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 stars">★★★★★</span>
+              <span class="review-tag">{review.badge}</span>
+            </div>
+            <blockquote>{review.quote}</blockquote>
+            <footer class="review-author">
+              <strong>{review.author}</strong>
+              <span>{review.meta}</span>
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="reviews-cta-row reveal">
+      <a href={STUDIO.mapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark" data-i18n="readAllReviews">
+        Read All Reviews on Google Maps &rarr;
+      </a>
+    </div>
+  </div>
+</section>
